@@ -1,0 +1,7 @@
+.DS_Store
+.env
+.terraform/
+*.tfstate
+*.tfstate.*
+tfplan
+known_hosts.*.github-actions

@@ -1,0 +1,9 @@
+.git
+.github
+.terraform
+*.tfstate
+*.tfstate.*
+tfplan
+.env
+compose*.yaml
+known_hosts.*.github-actions
