@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A landing page delivered through an approval-gated Docker pipeline."
+    />
+    <title>Ship with Confidence Using Floci</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Pipeline home">ReleasePath</a>
+      <span class="badge">Release candidate</span>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <p class="eyebrow">One image. Two environments. One approval.</p>
+        <h1>Ship with Confidence</h1>
+        <p class="hero-copy">
+          Every pull request is validated. Every release is traceable.
+          Production waits for a human decision.
+        </p>
+        <a class="button" href="#delivery">See the delivery path</a>
+      </section>
+
+      <section id="delivery" class="delivery" aria-labelledby="delivery-title">
+        <div>
+          <p class="eyebrow">Delivery status</p>
+          <h2 id="delivery-title">A release path you can explain</h2>
+        </div>
+        <div class="status-grid">
+          <article class="status-card">
+            <span class="status-number">01</span>
+            <h3>Validated</h3>
+            <p>The image builds and nginx accepts its configuration.</p>
+          </article>
+          <article class="status-card">
+            <span class="status-number">02</span>
+            <h3>Staged</h3>
+            <p>The exact published digest deploys automatically to staging.</p>
+          </article>
+          <article class="status-card">
+            <span class="status-number">03</span>
+            <h3>Approved</h3>
+            <p>Production receives that same digest only after review.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Built to make safe delivery visible.</p>
+    </footer>
+  </body>
+</html>
+.github/workflows/validate.yml
