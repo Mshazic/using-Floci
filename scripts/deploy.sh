@@ -1,19 +1,23 @@
 #!/usr/bin/env bash
-printf 'host_len=%s user_len=%s\n' "${#DEPLOY_HOST}" "${#DEPLOY_USER}"
-[[ "$DEPLOY_HOST" =~ ^[0-9A-Za-z.-]+$ ]] && echo "host format OK" || echo "host format BAD"
 set -Eeuo pipefail
    
    
-: "${DEPLOY_HOST=$(printf '%s' "$DEPLOY_HOST" | tr -d '[:space:]')}"
-: "${DEPLOY_USER=$(printf '%s' "$DEPLOY_USER" | tr -d '[:space:]')}"
-: "${DEPLOY_SSH_KEY=$(printf '%s' "$DEPLOY_SSH_KEY" | tr -d '[:space:]')}"
-: "${DEPLOY_KNOWN_HOSTS=$(printf '%s' "$DEPLOY_KNOWN_HOSTS" | tr -d '[:space:]')}"
+
+
+: "${DEPLOY_HOST:?DEPLOY_HOST is required}"
+: "${DEPLOY_USER:?DEPLOY_USER is required}"
+: "${DEPLOY_SSH_KEY:?DEPLOY_SSH_KEY is required}"
+: "${DEPLOY_KNOWN_HOSTS:?DEPLOY_KNOWN_HOSTS is required}"
 : "${IMAGE_REF:?IMAGE_REF is required}"
 : "${APP_PORT:?APP_PORT is required}"
 : "${STACK_NAME:?STACK_NAME is required}"
 : "${DEPLOY_PATH:?DEPLOY_PATH is required}"
 : "${REGISTRY_USER:?REGISTRY_USER is required}"
 : "${REGISTRY_TOKEN:?REGISTRY_TOKEN is required}"
+
+# Light cleaning (only strip leading/trailing spaces)
+DEPLOY_HOST=$(printf '%s' "$DEPLOY_HOST" | xargs)
+DEPLOY_USER=$(printf '%s' "$DEPLOY_USER" | xargs)
 
 KEY_FILE="${RUNNER_TEMP}/approval_deploy"
 KNOWN_HOSTS_FILE="${RUNNER_TEMP}/known_hosts"
