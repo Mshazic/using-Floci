@@ -1,0 +1,6 @@
+services:
+  landing-page:
+    image: "${IMAGE_REF:?IMAGE_REF is required}"
+    ports:
+      - "${APP_PORT:?APP_PORT is required}:80"
+    restart: unless-stopped
