@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+printf 'host_len=%s user_len=%s\n' "${#DEPLOY_HOST}" "${#DEPLOY_USER}"
+[[ "$DEPLOY_HOST" =~ ^[0-9A-Za-z.-]+$ ]] && echo "host format OK" || echo "host format BAD"
+
 set -Eeuo pipefail
 
 # -------------------------------------------------
@@ -18,9 +21,6 @@ set -Eeuo pipefail
 # Light cleaning (only remove leading/trailing whitespace)
 DEPLOY_HOST=$(printf '%s' "$DEPLOY_HOST" | xargs)
 DEPLOY_USER=$(printf '%s' "$DEPLOY_USER" | xargs)
-
-printf 'host_len=%s user_len=%s\n' "${#DEPLOY_HOST}" "${#DEPLOY_USER}"
-[[ "$DEPLOY_HOST" =~ ^[0-9A-Za-z.-]+$ ]] && echo "host format OK" || echo "host format BAD"
 
 # -------------------------------------------------
 # Prepare SSH files
