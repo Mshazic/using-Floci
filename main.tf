@@ -9,34 +9,12 @@ terraform {
   }
 }
 
-variable "floci_endpoint" {
-  type    = string
-  default = "http://localhost:4566"
+provider "aws" {
+  region = "us-east-2"
 }
 
 variable "admin_cidr" {
   type = string
-}
-
-# Floci has no Canonical AMI catalogue, so pass any AMI ID it accepts
-variable "ami_id" {
-  type    = string
-  default = "ami-12345678"
-}
-
-provider "aws" {
-  region     = "us-east-2"
-  access_key = "test"
-  secret_key = "test"
-
-  skip_credentials_validation = true
-  skip_metadata_api_check     = true
-  skip_requesting_account_id  = true
-
-  endpoints {
-    ec2 = var.floci_endpoint
-    sts = var.floci_endpoint
-  }
 }
 
 data "aws_vpc" "default" {
@@ -60,9 +38,24 @@ data "aws_subnets" "default" {
   }
 }
 
+data "aws_ami" "ubuntu" {
+  most_recent = true
+  owners      = ["099720109477"]
+
+  filter {
+    name   = "name"
+    values = ["ubuntu/images/hvm-ssd/ubuntu-jammy-22.04-amd64-server-*"]
+  }
+
+  filter {
+    name   = "virtualization-type"
+    values = ["hvm"]
+  }
+}
+
 resource "aws_key_pair" "deploy" {
   key_name   = "approval-gated-hosts"
-  public_key = file(pathexpand("~/.ssh/using-Floci-approval_hosts.pub"))
+  public_key = file(pathexpand("~/.ssh/approval_hosts.pub"))
 }
 
 resource "aws_security_group" "deploy" {
@@ -94,7 +87,7 @@ resource "aws_security_group" "deploy" {
 
 resource "aws_instance" "deploy" {
   for_each               = toset(["staging", "production"])
-  ami                    = var.ami_id
+  ami                    = data.aws_ami.ubuntu.id
   instance_type          = "t3.micro"
   subnet_id              = tolist(data.aws_subnets.default.ids)[0]
   vpc_security_group_ids = [aws_security_group.deploy.id]
@@ -125,4 +118,3 @@ output "instance_ids" {
 output "public_ips" {
   value = { for name, host in aws_instance.deploy : name => host.public_ip }
 }
- 
