@@ -4,10 +4,10 @@ set -Eeuo pipefail
 # -------------------------------------------------
 # Required variables
 # -------------------------------------------------
-: "${DEPLOY_HOST:?DEPLOY_HOST is required}"
-: "${DEPLOY_USER:?DEPLOY_USER is required}"
-: "${DEPLOY_SSH_KEY:?DEPLOY_SSH_KEY is required}"
-: "${DEPLOY_KNOWN_HOSTS:?DEPLOY_KNOWN_HOSTS is required}"
+: "${DEPLOY_HOST=$(printf '%s' "$DEPLOY_HOST" | tr -d '[:space:]')}"
+: "${DEPLOY_USER=$(printf '%s' "$DEPLOY_USER" | tr -d '[:space:]')}"
+: "${DEPLOY_SSH_KEY=$(printf '%s' "$DEPLOY_SSH_KEY" | tr -d '[:space:]')}"
+: "${DEPLOY_KNOWN_HOSTS=$(printf '%s' "$DEPLOY_KNOWN_HOSTS" | tr -d '[:space:]')}"
 : "${IMAGE_REF:?IMAGE_REF is required}"
 : "${APP_PORT:?APP_PORT is required}"
 : "${STACK_NAME:?STACK_NAME is required}"
