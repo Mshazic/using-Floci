@@ -41,7 +41,7 @@ SSH_OPTIONS=(
   -o IdentitiesOnly=yes
   -o StrictHostKeyChecking=yes
   -o UserKnownHostsFile="$KNOWN_HOSTS_FILE"
-  -P "$SSH_PORT"
+  -p "$SSH_PORT"
 )
 
 # -------------------------------------------------
