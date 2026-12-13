@@ -71,7 +71,6 @@ jobs:
         env:
           IMAGE_REF: ${{ needs.publish.outputs.image_ref }}
           APP_PORT: "8080"
-          SSH_PORT: "2200"
           STACK_NAME: approval-staging
           DEPLOY_PATH: approval-gated-landing-page/staging
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
