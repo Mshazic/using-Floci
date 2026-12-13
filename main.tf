@@ -63,12 +63,13 @@ resource "aws_security_group" "deploy" {
   description = "SSH and landing page access from one administrator CIDR"
   vpc_id      = data.aws_vpc.default.id
 
-  ingress {
-    from_port   = 22
-    to_port     = 22
-    protocol    = "tcp"
-    cidr_blocks = [var.admin_cidr]
-  }
+ ingress {
+  description = "SSH for CI deploy (temporary)"
+  from_port   = 22
+  to_port     = 22
+  protocol    = "tcp"
+  cidr_blocks = ["0.0.0.0/0"]
+}
 
   ingress {
     from_port   = 8080
