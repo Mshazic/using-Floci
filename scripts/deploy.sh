@@ -1,7 +1,4 @@
 #!/usr/bin/env bash
-printf 'host_len=%s user_len=%s\n' "${#DEPLOY_HOST}" "${#DEPLOY_USER}"
-[[ "$DEPLOY_HOST" =~ ^[0-9A-Za-z.-]+$ ]] && echo "host format OK" || echo "host format BAD"
-
 set -Eeuo pipefail
 
 # -------------------------------------------------
