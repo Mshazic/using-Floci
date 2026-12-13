@@ -59,7 +59,7 @@ jobs:
   staging:
     name: Deploy staging
     needs: publish
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     environment: staging
     permissions:
       contents: read
