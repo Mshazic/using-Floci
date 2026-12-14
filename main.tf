@@ -7,7 +7,7 @@ terraform {
     }
   }
 }
-provider "aws" { region = "us-east-1" }
+provider "aws" { region = "us-east-2" }
 variable "admin_cidr" { type = string }
 data "aws_vpc" "default" { default = true }
 data "aws_subnets" "default" {
