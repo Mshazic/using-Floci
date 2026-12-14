@@ -6,8 +6,29 @@ on:
       - main
 
 jobs:
+  test:
+    name: Test infrastructure
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Validate Terraform
+        run: |
+          terraform fmt -check
+          terraform init -backend=false
+          terraform validate
+      - name: Scan Terraform with tfsec
+        run: |
+          docker run --rm \
+            -v "$PWD:/src" \
+            ghcr.io/aquasecurity/tfsec@sha256:879ef28e25db5b0ac0b6c80ff8bf6591a3ec5321ade30f26b277a95ecf721bbd \
+            /src --minimum-severity HIGH
+
   publish:
     name: Publish immutable image
+    needs: test
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -31,6 +52,12 @@ jobs:
             --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
             --tag "$IMAGE_TAG" \
             .
+      - name: Scan candidate image with Grype
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
+        with:
+          image: "${{ steps.image.outputs.image_tag }}"
+          fail-build: true
+          severity-cutoff: high
       - name: Test candidate image
         env:
           IMAGE_TAG: ${{ steps.image.outputs.image_tag }}
@@ -61,6 +88,9 @@ jobs:
     needs: publish
     runs-on: ubuntu-latest
     environment: staging
+    concurrency:
+      group: deploy-staging
+      cancel-in-progress: false
     permissions:
       contents: read
       packages: read
@@ -88,6 +118,9 @@ jobs:
       - staging
     runs-on: ubuntu-latest
     environment: production
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
     permissions:
       contents: read
       packages: read
