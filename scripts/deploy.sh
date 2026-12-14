@@ -34,14 +34,13 @@ chmod 600 "$KEY_FILE"
 chmod 644 "$KNOWN_HOSTS_FILE"
 
 SSH_TARGET="${DEPLOY_USER}@${DEPLOY_HOST}"
-: "${SSH_PORT:=22}"
 SSH_OPTIONS=(
   -i "$KEY_FILE"
   -o BatchMode=yes
   -o IdentitiesOnly=yes
   -o StrictHostKeyChecking=yes
   -o UserKnownHostsFile="$KNOWN_HOSTS_FILE"
-  -p "$SSH_PORT"
+ 
 )
 
 # -------------------------------------------------
